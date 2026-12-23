@@ -571,14 +571,21 @@
     }
 
     function srch(q){
-      const n = (q || '').trim();
-      if(!n) return;
-      st('Поиск профиля ' + n + '...', '#c084fc');
-      const u = 'https://unavatar.io/roblox/' + encodeURIComponent(n) + '?fallback=false';
-      const im = new Image();
-      im.onload = () => { setP(n, u); st('✓ Профиль ' + n + ' найден', '#4ade80'); };
-      im.onerror = () => { setP(n, DEF_AV); st('✓ Ник ' + n + ' выбран', '#4ade80'); };
-      im.src = u;
+        const n = String(q || '').trim();
+  if (!n) { st('⚠️ Введите ник Roblox', '#fbbf24'); return; }
+  setP(n, '');
+  st('⏳ Загружаем скин...', '#c084fc');
+  fetch(`${API_URL}/api/avatar?nick=${encodeURIComponent(n)}`)
+    .then((r) => r.json())
+    .then((d) => {
+      if (d.ok && d.imgUrl) {
+        setP(n, d.imgUrl);
+        st(`✓ Ник ${n} выбран`, '#4ade80');
+      } else {
+        st(`✓ Ник ${n} выбран (скин не найден)`, '#fbbf24');
+      }
+    })
+    .catch(() => st(`✓ Ник ${n} выбран`, '#fbbf24'));
     }
 
     function copyRef(){
