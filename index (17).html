@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEONROX — Магазин робуксов</title>
+<link rel="icon" type="image/svg+xml" href="avatar.svg">
+  <style>
+    :root{--bg:#0d0718;--card:rgba(26,15,48,.78);--card2:rgba(38,22,69,.9);--brd:rgba(168,85,247,.25);--acc:#9333ea;--glow:#c084fc;--txt:#f8fafc;--mut:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Inter,system-ui,sans-serif}
+    body{background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;position:relative}
+    .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% -10%,#3b1373 0%,#140829 55%,#07030f 100%)}
+    .bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(168,85,247,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.09) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 35%,#000 35%,transparent 85%);animation:gridMove 22s linear infinite}
+    @keyframes gridMove{0%{background-position:0 0}100%{background-position:48px 48px}}
+    .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.48;animation:orb 16s infinite ease-in-out alternate}
+    .o1{width:520px;height:520px;background:#7e22ce;top:-140px;left:-120px}
+    .o2{width:460px;height:460px;background:#4c1d95;bottom:-110px;right:-80px;animation-delay:-5s}
+    .o3{width:340px;height:340px;background:#a855f7;top:38%;left:52%;opacity:.28;animation-delay:-10s}
+    @keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,45px) scale(1.12)}100%{transform:translate(-45px,75px) scale(.94)}}
+    .beams span{position:absolute;top:-120px;width:2px;height:110px;background:linear-gradient(180deg,transparent,rgba(192,132,252,.75),transparent);animation:beamFall 7s linear infinite;opacity:0}
+    .beams span:nth-child(1){left:18%;animation-delay:0s}
+    .beams span:nth-child(2){left:46%;animation-delay:2.3s}
+    .beams span:nth-child(3){left:74%;animation-delay:4.6s}
+    .beams span:nth-child(4){left:89%;animation-delay:1.2s}
+    @keyframes beamFall{0%{transform:translateY(0);opacity:0}15%{opacity:.85}85%{opacity:.5}100%{transform:translateY(115vh);opacity:0}}
+    .pts span{position:absolute;bottom:-40px;border:2px solid rgba(192,132,252,.4);border-radius:4px;box-shadow:0 0 12px rgba(168,85,247,.35);animation:up 14s linear infinite}
+    .pts span:nth-child(1){left:8%;width:14px;height:14px;animation-duration:13s}
+    .pts span:nth-child(2){left:20%;width:10px;height:10px;animation-duration:18s;animation-delay:2s}
+    .pts span:nth-child(3){left:33%;width:20px;height:20px;animation-duration:16s;animation-delay:4s}
+    .pts span:nth-child(4){left:47%;width:12px;height:12px;animation-duration:19s;animation-delay:1s}
+    .pts span:nth-child(5){left:61%;width:16px;height:16px;animation-duration:15s;animation-delay:3s}
+    .pts span:nth-child(6){left:75%;width:11px;height:11px;animation-duration:21s;animation-delay:5s}
+    .pts span:nth-child(7){left:86%;width:18px;height:18px;animation-duration:14s;animation-delay:2.5s}
+    .pts span:nth-child(8){left:94%;width:13px;height:13px;animation-duration:17s;animation-delay:6s}
+    @keyframes up{0%{transform:translateY(0) rotate(0) scale(.8);opacity:0}20%{opacity:.8}80%{opacity:.55}100%{transform:translateY(-112vh) rotate(360deg) scale(1.1);opacity:0}}
+    .wrap{max-width:1080px;margin:0 auto;padding:20px 20px 80px}
+    header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:rgba(19,10,36,.85);backdrop-filter:blur(12px);border:1px solid var(--brd);border-radius:16px;margin-bottom:28px}
+    .logo{font-size:21px;font-weight:800;letter-spacing:1px;background:linear-gradient(90deg,#e9d5ff,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none}
+    nav{display:flex;flex-wrap:wrap;gap:6px}
+    .nav{padding:9px 14px;border-radius:10px;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+    .nav:hover{color:#fff;background:rgba(168,85,247,.14)}
+    .nav.active{background:rgba(147,51,234,.28);color:#fff;border:1px solid rgba(192,132,252,.45)}
+    .hdr-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .stock-pill{display:flex;align-items:center;gap:6px;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.35);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#6ee7b7}
+    .dot-live{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+    .upill{display:flex;align-items:center;gap:9px;background:rgba(147,51,234,.2);border:1px solid rgba(192,132,252,.35);padding:5px 12px 5px 6px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600}
+    .upill img{width:28px;height:28px;border-radius:50%;background:#1e1035;object-fit:cover}
+    .tab{display:none}.tab.active{display:block}
+    .stitle{font-size:18px;font-weight:700;margin-bottom:14px;color:#e9d5ff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+    .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:26px}
+    @media(max-width:720px){.mgrid{grid-template-columns:1fr}}
+    .mcard{background:var(--card);border:1.5px solid var(--brd);border-radius:14px;padding:16px 18px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;cursor:pointer;transition:.2s}
+    .mcard:hover{background:var(--card2);border-color:rgba(192,132,252,.5);transform:translateY(-2px)}
+    .mcard.sel{background:rgba(88,28,135,.4);border-color:#c084fc;box-shadow:0 0 20px rgba(168,85,247,.25)}
+    .mcard.soon-card{opacity:.75}
+    .mcard h3{font-size:15px;font-weight:700;margin-bottom:3px}
+    .mcard p{font-size:13px;color:var(--mut)}
+    .badge-soon{font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(168,85,247,.22);border:1px solid rgba(192,132,252,.4);color:#e9d5ff;white-space:nowrap}
+    .badge-hot{font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,.18);border:1px solid rgba(74,222,128,.4);color:#86efac;white-space:nowrap}
+    .cbox{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:24px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    @media(max-width:768px){.cbox{grid-template-columns:1fr}}
+    .soon-panel{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:42px 24px;text-align:center}
+    .soon-panel h2{font-size:22px;color:#e9d5ff;margin-bottom:8px}
+    .soon-panel p{font-size:14px;color:var(--mut);max-width:480px;margin:0 auto 18px;line-height:1.5}
+    .igrp{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+    .igrp label{font-size:13px;color:#d8b4fe;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .rate-pill{font-size:12px;background:rgba(168,85,247,.22);border:1px solid rgba(192,132,252,.4);color:#f3e8ff;padding:2px 9px;border-radius:999px}
+    .temp-pill{font-size:11px;background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.4);color:#fde68a;padding:2px 8px;border-radius:999px}
+    .urow{display:flex;align-items:center;gap:10px}
+    .uav{width:46px;height:46px;border-radius:12px;border:1px solid rgba(192,132,252,.45);background:#160b2b;object-fit:cover;flex-shrink:0}
+    .ifield{width:100%;background:rgba(13,7,24,.8);border:1px solid rgba(168,85,247,.38);border-radius:10px;padding:12px 14px;color:#fff;font-size:15px;outline:none}
+    .ifield:focus{border-color:#c084fc}
+    .dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:520px){.dual-grid{grid-template-columns:1fr}}
+    .curr-box{position:relative}
+    .curr-box input{padding-right:42px;font-weight:700;font-size:16px}
+    .curr-tag{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:#c084fc;pointer-events:none}
+    .sbtn{background:rgba(147,51,234,.35);border:1px solid rgba(192,132,252,.5);color:#fff;padding:10px 14px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+    .sbtn:hover{background:rgba(147,51,234,.55)}
+    .stmsg{font-size:12px;color:var(--mut);min-height:16px}
+    .slwrap{margin-top:8px}
+    input[type=range]{width:100%;accent-color:#a855f7;cursor:pointer;height:6px;display:block}
+    .slmarks{position:relative;height:18px;font-size:11px;color:var(--mut);margin-top:6px}
+    .slmarks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+    .slmarks span:first-child{left:0;transform:none}
+    .slmarks span:last-child{right:0;left:auto;transform:none}
+    .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .pbtn{background:rgba(147,51,234,.18);border:1px solid rgba(168,85,247,.3);color:#e9d5ff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+    .pbtn:hover{background:rgba(147,51,234,.38);border-color:#c084fc}
+    .pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pm-card{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;background:rgba(13,7,24,.75);border:1.5px solid rgba(168,85,247,.3);cursor:pointer;transition:.2s}
+    .pm-card.active{border-color:#34d399;background:rgba(16,185,129,.12);box-shadow:0 0 16px rgba(16,185,129,.2)}
+    .pm-card.disabled{opacity:.5;cursor:not-allowed}
+    .sbp-logo{width:30px;height:30px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+    .bbtn{width:100%;padding:14px;border:none;border-radius:12px;color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+    .pay-green{background:linear-gradient(135deg,#10b981 0%,#059669 100%) !important;box-shadow:0 4px 22px rgba(16,185,129,.45) !important;color:#fff !important}
+    .pay-green:hover{background:linear-gradient(135deg,#34d399 0%,#10b981 100%) !important;box-shadow:0 6px 28px rgba(52,211,153,.65) !important;transform:translateY(-2px)}
+    .scard{background:rgba(13,7,24,.68);border:1px solid var(--brd);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+    .srow{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:var(--mut)}
+    .srow strong{color:#fff}
+    .ptot{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(168,85,247,.35);display:flex;justify-content:space-between;align-items:center}
+    .pval{font-size:22px;font-weight:800;color:#4ade80}
+    .igrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:700px){.igrid{grid-template-columns:1fr}}
+    .icard{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:18px}
+    .icard h3{font-size:15px;color:#e9d5ff;margin-bottom:6px}
+    .icard p{font-size:13px;color:var(--mut);line-height:1.5}
+    .nx-wrap{display:flex;flex-direction:column;gap:16px}
+    .nx-top{background:var(--card);border:1px solid var(--brd);border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+    .nx-val{font-size:32px;font-weight:800;color:#fff;margin-top:4px}
+    .nx-btns{display:flex;gap:10px;flex-wrap:wrap}
+    .nx-note{background:rgba(19,10,36,.75);border:1px solid var(--brd);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--mut);line-height:1.5}
+    .nx-note a,.icard a{color:#c084fc;font-weight:700;text-decoration:none}
+    .ref-box{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .ref-input{flex:1;min-width:200px;background:rgba(13,7,24,.85);border:1px solid rgba(168,85,247,.35);border-radius:10px;padding:10px 12px;color:#e9d5ff;font-size:13px}
+    .cs-box{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:44px 24px;text-align:center}
+    .cs-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(168,85,247,.22);border:1px solid rgba(192,132,252,.45);color:#e9d5ff;font-size:12px;font-weight:800;letter-spacing:1px;margin-bottom:14px}
+    .sup{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 6px 24px rgba(124,58,237,.5)}
+    .mov{position:fixed;inset:0;z-index:100;background:rgba(7,3,15,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+    .mov.open{display:flex}
+    .mcard2{background:#160b2b;border:1px solid rgba(192,132,252,.45);border-radius:18px;padding:24px;width:100%;max-width:440px;text-align:center;position:relative}
+    .mclose{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--mut);font-size:20px;cursor:pointer}
+    .tglink{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:13px 18px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+    .sbp-summary{background:rgba(11,5,20,.85);border:1px solid rgba(168,85,247,.3);border-radius:12px;padding:14px;margin:14px 0;text-align:left;font-size:13px;line-height:1.7}
+  </style>
+</head>
+<body>
+  <div class="bg">
+    <div class="bg-grid"></div>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <div class="beams"><span></span><span></span><span></span><span></span></div>
+    <div class="pts"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="logo" onclick="handleLogoClick()"><img src="avatar.svg" alt="NEONROX" width="34" height="34" style="border-radius:10px;display:block;box-shadow:0 0 14px rgba(168,85,247,.55)">
+ NEONROX</div>
+      <nav>
+        <div class="nav active" data-t="buy" onclick="go('buy',this)">⬢ Купить робуксы</div>
+        <div class="nav" data-t="orders" onclick="go('orders',this)">⬡ Заказы</div>
+        <div class="nav" data-t="bonus" onclick="go('bonus',this)">💳 Бонусы NX</div>
+        <div class="nav" data-t="reviews" onclick="go('reviews',this)">★ Отзывы</div>
+        <div class="nav" data-t="help" onclick="om('helpMod')">? Помощь</div>
+      </nav>
+      <div class="hdr-right">
+        <div class="stock-pill" title="Актуальный остаток робуксов для выдачи">
+          <span class="dot-live"></span> В наличии: <span id="hdrStock">3 000 R$</span>
+        </div>
+        <div class="upill" onclick="om('welMod')">
+          <img id="hAv" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23241042'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23c084fc'/%3E%3Cpath d='M12 56c0-11 9-18 20-18s20 7 20 18' fill='%239333ea'/%3E%3C/svg%3E" alt="">
+          <span id="hNick">Выбрать ник</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. КУПИТЬ РОБУКСЫ -->
+    <div id="tab-buy" class="tab active">
+      <div class="stitle">
+        <span>Выберите способ получения</span>
+        <span style="font-size:13px;color:#c084fc">Актуальный курс: 1 ₽ = 1,3 R$</span>
+      </div>
+      <div class="mgrid">
+        <div class="mcard soon-card" onclick="selM(this,'Трансфер (Game Pass)',false)">
+          <div><h3>Трансфер</h3><p>Через Game Pass</p></div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <div class="mcard sel" onclick="selM(this,'Моментальный трансфер (Plus)',true)">
+          <div><h3>Моментальный трансфер 🔥</h3><p>По нику без Pending • Курс 1 ₽ = 1,3 R$</p></div>
+          <span class="badge-hot">Доступно</span>
+        </div>
+        <div class="mcard soon-card" onclick="selM(this,'Донат паки',false)">
+          <div><h3>Донат паки</h3><p>Моментально на баланс</p></div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+        <div class="mcard soon-card" onclick="selM(this,'Подарочные карты',false)">
+          <div><h3>Подарочные карты</h3><p>Коды через roblox.com/redeem</p></div>
+          <span class="badge-soon">Coming Soon</span>
+        </div>
+      </div>
+
+      <!-- Калькулятор для Моментального трансфера -->
+      <div id="calcBox" class="cbox">
+        <div>
+          <div class="igrp">
+            <label>Ваш никнейм в Roblox</label>
+            <div class="urow">
+              <img id="mAv" class="uav" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23241042'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23c084fc'/%3E%3Cpath d='M12 56c0-11 9-18 20-18s20 7 20 18' fill='%239333ea'/%3E%3C/svg%3E" alt="">
+              <input id="mNick" class="ifield" placeholder="Введите ник Roblox..." onkeydown="if(event.key==='Enter')srch(this.value)">
+              <button class="sbtn" onclick="srch(document.getElementById('mNick').value)">Найти</button>
+            </div>
+            <div id="mSt" class="stmsg">Введите ник и нажмите «Найти» для загрузки скина</div>
+          </div>
+
+          <div class="igrp">
+            <label>
+              <span>Калькулятор обмена</span>
+              <span style="display:flex;gap:6px;flex-wrap:wrap">
+                <span class="temp-pill">Временно: от 50 ₽ до 3 000 R$</span>
+                <span class="rate-pill">1 ₽ = 1,3 R$</span>
+              </span>
+            </label>
+
+            <div class="dual-grid">
+              <div>
+                <div style="font-size:12px;color:var(--mut);margin-bottom:5px">Получите робуксов (от 65 до 3 000 R$)</div>
+                <div class="curr-box">
+                  <input id="rInp" type="number" class="ifield" value="650" min="65" max="3000" oninput="fromRbx(this.value)" onblur="clampAll()">
+                  <span class="curr-tag">R$</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--mut);margin-bottom:5px">Заплатите рублей (от 50 ₽)</div>
+                <div class="curr-box">
+                  <input id="rubInp" type="number" step="0.01" class="ifield" value="500" min="50" max="2307.69" oninput="fromRub(this.value)" onblur="clampAll()">
+                  <span class="curr-tag">₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="slwrap">
+              <input id="rSl" type="range" min="65" max="3000" step="1" value="650" oninput="fromRbx(this.value)">
+              <div class="slmarks">
+                <span>65 R$ (50 ₽)</span>
+                <span style="left:23.34%">750 R$</span>
+                <span style="left:48.89%">1 500 R$</span>
+                <span>3 000 R$</span>
+              </div>
+            </div>
+
+            <div class="presets">
+              <button class="pbtn" onclick="fromRub(50)">50 ₽ → 65 R$</button>
+              <button class="pbtn" onclick="fromRub(100)">100 ₽ → 130 R$</button>
+              <button class="pbtn" onclick="fromRub(500)">500 ₽ → 650 R$</button>
+              <button class="pbtn" onclick="fromRub(1000)">1 000 ₽ → 1 300 R$</button>
+              <button class="pbtn" onclick="fromRbx(3000)">2 308 ₽ → 3 000 R$</button>
+            </div>
+          </div>
+
+          <div class="igrp">
+            <label>Способ оплаты</label>
+            <div class="pay-methods">
+              <div class="pm-card active">
+                <div class="sbp-logo">
+                  <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+                    <polygon points="50,6 76,24 50,42" fill="#5B57A2"/>
+                    <polygon points="76,24 94,50 50,50" fill="#D90751"/>
+                    <polygon points="94,50 76,76 50,58" fill="#FAB718"/>
+                    <polygon points="76,76 50,94 50,58" fill="#ED6F26"/>
+                    <polygon points="50,94 24,76 50,58" fill="#63B22F"/>
+                    <polygon points="24,76 6,50 50,50" fill="#1487C9"/>
+                    <polygon points="6,50 24,24 50,42" fill="#017F36"/>
+                    <polygon points="24,24 50,6 50,42" fill="#984995"/>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#fff">СБП</div>
+                  <div style="font-size:11px;color:#6ee7b7">Без комиссии • Доступно</div>
+                </div>
+              </div>
+              <div class="pm-card disabled" title="Скоро подключим">
+                <div style="width:30px;height:30px;border-radius:8px;background:rgba(168,85,247,.2);display:flex;align-items:center;justify-content:center;font-size:15px">💳</div>
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#cbd5e1">Карта / Крипта</div>
+                  <div style="font-size:11px;color:var(--mut)">Soon</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="orderSubmitBtn" class="bbtn pay-green" onclick="ord()">Оплатить</button>
+        </div>
+
+        <div class="scard">
+          <div>
+            <div class="srow"><span>Способ получения:</span><strong id="sMeth">Моментальный трансфер (Plus)</strong></div>
+            <div class="srow"><span>Получатель:</span><strong id="sNick">Не выбран</strong></div>
+            <div class="srow"><span>В наличии на складе:</span><strong id="cardStock" style="color:#6ee7b7">3 000 R$</strong></div>
+            <div class="srow"><span>Оплата:</span><strong>СБП (Сист. быстрых платежей)</strong></div>
+            <div class="srow"><span>Лимит заказа <span style="color:#fde68a">(временно)</span>:</span><strong>50 ₽ — 3 000 R$</strong></div>
+            <div class="srow"><span>Вы получите:</span><strong id="sRbx" style="color:#e9d5ff">650 R$</strong></div>
+          </div>
+          <div class="ptot">
+            <span>К оплате:</span>
+            <div class="pval" id="sRub">500 ₽</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Заглушка Coming Soon для остальных методов -->
+      <div id="soonBox" class="soon-panel" style="display:none">
+        <div class="cs-tag">COMING SOON</div>
+        <h2 id="soonTitle">Этот способ скоро появится</h2>
+        <p>Сейчас мы подключаем автоматическую выдачу для этого раздела. Вы можете моментально купить робуксы без ожидания через <strong>Моментальный трансфер</strong> по курсу <strong>1 ₽ = 1,3 R$</strong>.</p>
+        <button class="bbtn pay-green" style="max-width:300px" onclick="backToInstant()">Перейти к Моментальному трансферу 🔥</button>
+      </div>
+
+      <div style="margin-top:34px">
+        <div class="stitle">Почему нам можно доверять</div>
+        <div class="igrid">
+          <div class="icard"><h3>⚡ Моментальная доставка</h3><p>Отправка робуксов через Plus занимает от 1 до 5 минут после оплаты без долгого ожидания Pending.</p></div>
+          <div class="icard"><h3>🛡️ Безопасно без пароля</h3><p>Мы никогда не запрашиваем пароль от аккаунта Roblox — для зачисления нужен только ваш публичный никнейм.</p></div>
+          <div class="icard"><h3>🎧 Живая поддержка 24/7</h3><p>Поможем с любым вопросом по заказу напрямую в Telegram: <a href="https://t.me/GV_Viper" target="_blank" rel="noopener">@GV_Viper</a>.</p></div>
+          <div class="icard"><h3>💎 Честный курс и 3% NX</h3><p>Прозрачный курс 1 ₽ = 1,3 R$ без скрытых комиссий, а за каждого приглашённого друга вы получаете 3% NX с его покупок.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ЗАКАЗЫ -->
+    <div id="tab-orders" class="tab">
+      <div class="stitle">
+        <span>Мои заказы (по нику Roblox)</span>
+        <button class="sbtn" onclick="syncWithServer()">↻ Обновить статусы</button>
+      </div>
+      <div id="oList" class="igrid">
+        <div class="icard"><h3>Загрузка заказов...</h3><p>Оформите покупку через СБП, и заказ сразу отобразится здесь.</p></div>
+      </div>
+    </div>
+
+    <!-- 3. БОНУСЫ NX -->
+    <div id="tab-bonus" class="tab">
+      <div class="nx-wrap">
+        <div class="nx-top">
+          <div>
+            <div style="font-size:13px;color:var(--mut)">Ваш бонусный баланс (1 NX = 1 ₽)</div>
+            <div class="nx-val">0 <span style="color:#c084fc">NX</span></div>
+          </div>
+          <div class="nx-btns">
+            <button class="bbtn" style="width:auto;padding:11px 18px;background:linear-gradient(135deg,#9333ea,#6b21a8)" onclick="alert('Вывод NX доступен при накоплении от 100 NX.')">Вывести NX</button>
+            <button class="sbtn" onclick="alert('История начислений NX пока пуста. Приглашайте друзей и получайте 3% NX с каждой их покупки!')">История NX</button>
+          </div>
+        </div>
+        <div class="igrid">
+          <div class="icard">
+            <h3>🤝 Партнёрская программа: 3% NX</h3>
+            <p>С каждой оплаченной покупки приглашённого друга вам начисляется <strong>3% в валюте NX</strong> (1 NX = 1 ₽). Делитесь своей ссылкой:</p>
+            <div class="ref-box">
+              <input id="refLink" class="ref-input" readonly value="https://neonrox.store/?ref=guest">
+              <button class="sbtn" onclick="copyRef()">Копировать</button>
+            </div>
+          </div>
+          <div class="icard">
+            <h3>🛍️ Только на покупки</h3>
+            <p style="font-size:20px;font-weight:800;color:#fff;margin-bottom:4px">0 NX</p>
+            <p>Накопленные бонусы NX можно тратить на оплату робуксов в магазине NEONROX по курсу 1 NX = 1 ₽.</p>
+          </div>
+        </div>
+        <div class="nx-note">Примечание: бонусы NX начисляются автоматически после подтверждения оплаты заказа приглашённым другом. По вопросам начисления пишите в поддержку <a href="https://t.me/GV_Viper" target="_blank" rel="noopener">@GV_Viper</a>.</div>
+      </div>
+    </div>
+
+    <!-- 4. ОТЗЫВЫ -->
+    <div id="tab-reviews" class="tab">
+      <div class="cs-box">
+        <div class="cs-tag">COMING SOON</div>
+        <h2 style="font-size:24px;margin-bottom:10px;color:#e9d5ff">Отзывы скоро появятся в нашем Telegram-канале</h2>
+        <p style="font-size:14px;color:var(--mut);max-width:480px;margin:0 auto">Мы уже готовим официальный ТГК, где будут публиковаться скриншоты выдач и честные отзывы покупателей NEONROX.</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="sup" href="https://t.me/GV_Viper" target="_blank" rel="noopener">✈️ Поддержка: @GV_Viper</a>
+
+  <!-- Приветственное окно -->
+  <div class="mov" id="welMod">
+    <div class="mcard2">
+      <button class="mclose" onclick="cm('welMod')">×</button>
+      <h2 style="margin-bottom:8px">Добро пожаловать в NEONROX</h2>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:14px">Введите никнейм Roblox, чтобы мы загрузили ваш скин</p>
+      <img id="wAv" style="width:76px;height:76px;border-radius:16px;border:2px solid #c084fc;margin-bottom:12px;background:#241042" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23241042'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23c084fc'/%3E%3Cpath d='M12 56c0-11 9-18 20-18s20 7 20 18' fill='%239333ea'/%3E%3C/svg%3E" alt="">
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input id="wNick" class="ifield" placeholder="Ваш ник в Roblox..." onkeydown="if(event.key==='Enter')srch(this.value)">
+        <button class="sbtn" onclick="srch(document.getElementById('wNick').value)">Поиск</button>
+      </div>
+      <div id="wSt" class="stmsg" style="margin-bottom:12px"></div>
+      <button class="bbtn pay-green" onclick="cm('welMod')">Продолжить</button>
+    </div>
+  </div>
+
+  <!-- Окно оплаты СБП -->
+  <div class="mov" id="sbpMod">
+    <div class="mcard2">
+      <button class="mclose" onclick="cm('sbpMod')">×</button>
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.15);border:1px solid rgba(52,211,153,.4);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:10px">
+        <span class="sbp-logo" style="width:22px;height:22px;border-radius:6px">
+          <svg width="16" height="16" viewBox="0 0 100 100" fill="none">
+            <polygon points="50,6 76,24 50,42" fill="#5B57A2"/>
+            <polygon points="76,24 94,50 50,50" fill="#D90751"/>
+            <polygon points="94,50 76,76 50,58" fill="#FAB718"/>
+            <polygon points="76,76 50,94 50,58" fill="#ED6F26"/>
+            <polygon points="50,94 24,76 50,58" fill="#63B22F"/>
+            <polygon points="24,76 6,50 50,50" fill="#1487C9"/>
+            <polygon points="6,50 24,24 50,42" fill="#017F36"/>
+            <polygon points="24,24 50,6 50,42" fill="#984995"/>
+          </svg>
+        </span>
+        Оплата через СБП
+      </div>
+      <h2 style="margin-bottom:6px">Заказ <span id="payOid" style="color:#c084fc">#1</span> создан!</h2>
+      <p style="font-size:13px;color:var(--mut)">Заявка уже отправлена администратору. Для оплаты через СБП перейдите в Telegram:</p>
+      <div class="sbp-summary">
+        <div>Ник Roblox: <strong id="payNick">—</strong></div>
+        <div>К получению: <strong id="payRbx" style="color:#e9d5ff">—</strong></div>
+        <div>Сумма перевода СБП: <strong id="paySum" style="color:#4ade80">—</strong></div>
+      </div>
+      <a id="payTgBtn" href="https://t.me/GV_Viper" target="_blank" rel="noopener" class="tglink pay-green">✓ Оплатить (@GV_Viper)</a>
+    </div>
+  </div>
+
+  <!-- Окно помощи -->
+  <div class="mov" id="helpMod">
+    <div class="mcard2">
+      <button class="mclose" onclick="cm('helpMod')">×</button>
+      <h2 style="margin-bottom:8px">Поддержка NEONROX</h2>
+      <p style="font-size:13px;color:var(--mut)">По всем вопросам покупки, бонусов NX или выдачи робуксов пиши напрямую в Telegram:</p>
+      <a href="https://t.me/GV_Viper" target="_blank" rel="noopener" class="tglink" style="background:linear-gradient(135deg,#2563eb,#7c3aed)">Написать @GV_Viper</a>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://" + "neonrox-bot.vercel.app";
+    const RATE = 1.3;
+    const MIN_RUB = 50;
+    const MIN_RBX = 65;
+    const MAX_RBX = 3000;
+    const MAX_RUB = Math.round((MAX_RBX / RATE) * 100) / 100;
+    const DEF_AV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23241042'/%3E%3Ccircle cx='32' cy='24' r='12' fill='%23c084fc'/%3E%3Cpath d='M12 56c0-11 9-18 20-18s20 7 20 18' fill='%239333ea'/%3E%3C/svg%3E";
+    let stockRbx = 3000;
+
+    function om(id){document.getElementById(id).classList.add('open')}
+    function cm(id){document.getElementById(id).classList.remove('open')}
+
+    function go(name, el){
+      document.querySelectorAll('.nav').forEach(n => n.classList.remove('active'));
+      if(el) el.classList.add('active');
+      else {
+        const targetNav = document.querySelector(`.nav[data-t="${name}"]`);
+        if(targetNav) targetNav.classList.add('active');
+      }
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-'+name).classList.add('active');
+      if(name === 'orders') syncWithServer();
+    }
+
+    function handleLogoClick(){
+      go('buy');
+    }
+
+    function renderStock(){
+      const formatted = Number(stockRbx).toLocaleString('ru-RU') + ' R$';
+      document.getElementById('hdrStock').textContent = formatted;
+      document.getElementById('cardStock').textContent = formatted;
+      document.getElementById('cardStock').style.color = stockRbx > 0 ? '#6ee7b7' : '#f87171';
+    }
+
+    async function syncWithServer(){
+      try{
+        const nick = (document.getElementById('mNick').value || '').trim();
+        const res = await fetch(`${API_URL}/api/state?nick=${encodeURIComponent(nick)}`);
+        const data = await res.json();
+        if(typeof data.stock === 'number'){
+          stockRbx = data.stock;
+          renderStock();
+        }
+        if(Array.isArray(data.orders)){
+          renderServerOrders(data.orders);
+        }
+      }catch(e){}
+    }
+
+    function renderServerOrders(list){
+      const nick = (document.getElementById('mNick').value || '').trim();
+      const box = document.getElementById('oList');
+      if(!list.length){
+        box.innerHTML = `<div class="icard"><h3>Нет заказов для ${nick || 'этого ника'}</h3><p>Оформите покупку через СБП, и заказ сразу появится здесь.</p></div>`;
+        return;
+      }
+      box.innerHTML = list.map(o => {
+        const stText = o.status === 'done'
+          ? '<strong style="color:#4ade80">✅ Выдан</strong>'
+          : o.status === 'cancelled'
+          ? '<strong style="color:#f87171">❌ Отменён (не оплачен)</strong>'
+          : '<strong style="color:#c084fc">⏳ Ожидает выдачи</strong>';
+        return `
+          <div class="icard">
+            <h3>Заказ #${o.id} — ${Number(o.rbx).toLocaleString('ru-RU')} R$ (${o.rub})</h3>
+            <p>Ник: <strong>${o.nick}</strong> • Оплата: <strong>СБП</strong><br>Статус: ${stText}</p>
+          </div>`;
+      }).join('');
+    }
+
+    function selM(el, name, isAvailable){
+      document.querySelectorAll('.mcard').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel');
+      document.getElementById('sMeth').textContent = name;
+      if(isAvailable){
+        document.getElementById('calcBox').style.display = 'grid';
+        document.getElementById('soonBox').style.display = 'none';
+      } else {
+        document.getElementById('calcBox').style.display = 'none';
+        document.getElementById('soonBox').style.display = 'block';
+        document.getElementById('soonTitle').textContent = name + ' — Coming Soon';
+      }
+    }
+
+    function backToInstant(){
+      const cards = document.querySelectorAll('.mcard');
+      selM(cards[1], 'Моментальный трансфер (Plus)', true);
+    }
+
+    function fmtRub(num){
+      const clean = Math.round(num * 100) / 100;
+      return clean.toLocaleString('ru-RU', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' ₽';
+    }
+
+    function fromRbx(raw){
+      let rbx = Number(raw);
+      if(isNaN(rbx) || rbx <= 0) return;
+      if(rbx > MAX_RBX) rbx = MAX_RBX;
+      const rub = Math.round((rbx / RATE) * 100) / 100;
+      document.getElementById('rInp').value = Math.round(rbx);
+      document.getElementById('rubInp').value = rub;
+      document.getElementById('rSl').value = Math.min(MAX_RBX, Math.max(MIN_RBX, Math.round(rbx)));
+      document.getElementById('sRbx').textContent = Math.round(rbx).toLocaleString('ru-RU') + ' R$';
+      document.getElementById('sRub').textContent = fmtRub(rub);
+    }
+
+    function fromRub(raw){
+      let rub = Number(raw);
+      if(isNaN(rub) || rub <= 0) return;
+      if(rub > MAX_RUB) rub = MAX_RUB;
+      let rbx = Math.round(rub * RATE);
+      if(rbx > MAX_RBX) rbx = MAX_RBX;
+      document.getElementById('rubInp').value = rub;
+      document.getElementById('rInp').value = rbx;
+      document.getElementById('rSl').value = Math.min(MAX_RBX, Math.max(MIN_RBX, rbx));
+      document.getElementById('sRbx').textContent = rbx.toLocaleString('ru-RU') + ' R$';
+      document.getElementById('sRub').textContent = fmtRub(rub);
+    }
+
+    function clampAll(){
+      let rbx = Number(document.getElementById('rInp').value) || MIN_RBX;
+      if(rbx < MIN_RBX) rbx = MIN_RBX;
+      if(rbx > MAX_RBX) rbx = MAX_RBX;
+      fromRbx(rbx);
+    }
+
+    function setP(n, av){
+      ['hNick','mNick','wNick','sNick'].forEach(id => {
+        const e = document.getElementById(id);
+        if(e.tagName === 'INPUT') e.value = n || '';
+        else e.textContent = n || (id === 'hNick' ? 'Выбрать ник' : 'Не выбран');
+      });
+      ['hAv','mAv','wAv'].forEach(id => document.getElementById(id).src = av || DEF_AV);
+      document.getElementById('refLink').value = 'https://neonrox.store/?ref=' + encodeURIComponent(n || 'guest');
+      localStorage.setItem('nrx_p', JSON.stringify({ n, av }));
+      syncWithServer();
+    }
+
+    function st(t, c){
+      ['mSt','wSt'].forEach(id => { const e = document.getElementById(id); e.textContent = t; e.style.color = c; });
+    }
+
+    function srch(q){
+      const n = (q || '').trim();
+      if(!n) return;
+      st('Поиск профиля ' + n + '...', '#c084fc');
+      const u = 'https://unavatar.io/roblox/' + encodeURIComponent(n) + '?fallback=false';
+      const im = new Image();
+      im.onload = () => { setP(n, u); st('✓ Профиль ' + n + ' найден', '#4ade80'); };
+      im.onerror = () => { setP(n, DEF_AV); st('✓ Ник ' + n + ' выбран', '#4ade80'); };
+      im.src = u;
+    }
+
+    function copyRef(){
+      const inp = document.getElementById('refLink');
+      inp.select();
+      navigator.clipboard && navigator.clipboard.writeText(inp.value);
+      alert('Реферальная ссылка скопирована! Делитесь с друзьями и получайте 3% NX с каждой покупки.');
+    }
+
+    async function ord(){
+      clampAll();
+      const n = document.getElementById('mNick').value.trim();
+      const a = Number(document.getElementById('rInp').value) || MIN_RBX;
+      const rubNum = Number(document.getElementById('rubInp').value) || MIN_RUB;
+      const rub = fmtRub(rubNum);
+
+      if(!n){ om('welMod'); st('⚠️ Сначала введите ник Roblox', '#fbbf24'); return; }
+      if(a > stockRbx){
+        alert('Недостаточно R$ в наличии! Доступно: ' + stockRbx.toLocaleString('ru-RU') + ' R$');
+        return;
+      }
+
+      const btn = document.getElementById('orderSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Создание заказа...';
+
+      try{
+        const res = await fetch(`${API_URL}/api/order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nick: n, rbx: a, rub, rubNum })
+        });
+        const data = await res.json();
+        if(!data.ok){
+          alert(data.error || 'Не удалось создать заказ');
+          return;
+        }
+
+        stockRbx = data.stock;
+        renderStock();
+        syncWithServer();
+
+        const oid = data.order.id;
+        document.getElementById('payOid').textContent = '#' + oid;
+        document.getElementById('payNick').textContent = n;
+        document.getElementById('payRbx').textContent = a.toLocaleString('ru-RU') + ' R$';
+        document.getElementById('paySum').textContent = rub;
+        const msg = encodeURIComponent(`Оплата СБП | Заказ #${oid}\nНик: ${n}\nСумма: ${a} R$ (${rub})`);
+        document.getElementById('payTgBtn').href = `https://t.me/GV_Viper?text=${msg}`;
+        om('sbpMod');
+      }catch(e){
+        alert('Ошибка связи с сервером. Проверьте интернет и попробуйте снова.');
+      }finally{
+        btn.disabled = false;
+        btn.textContent = 'Оплатить';
+      }
+    }
+
+    window.onload = () => {
+      fromRub(500);
+      try {
+        const s = JSON.parse(localStorage.getItem('nrx_p'));
+        if(s && s.n) { setP(s.n, s.av); st('✓ Загружен профиль ' + s.n, '#4ade80'); }
+        else om('welMod');
+      } catch(e) { om('welMod'); }
+      syncWithServer();
+      setInterval(syncWithServer, 10000);
+    };
+  </script>
+</body>
+</html>
