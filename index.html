@@ -683,20 +683,21 @@ function selM(el, name, isAvailable){
       const rub = fmtRub(rubNum);
 
       if(!n){ om('welMod'); st('⚠️ Сначала введите ник Roblox', '#fbbf24'); return; }
-      if(a > stockRbx){
-        alert('Недостаточно R$ в наличии! Доступно: ' + stockRbx.toLocaleString('ru-RU') + ' R$');
-        return;
+        const availRbx = payMode === 'pass' ? passStockRbx : stockRbx;
+  if(a > availRbx){
+    alert('Недостаточно R$ в наличии! Доступно: ' + availRbx.toLocaleString('ru-RU') + ' R$');
+    return;
       }
 
       const btn = document.getElementById('orderSubmitBtn');
       btn.disabled = true;
       btn.textContent = 'Создание заказа...';
-
       try{
+      
         const res = await fetch(`${API_URL}/api/order`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nick: n, rbx: a, rub, rubNum })
+               body: JSON.stringify({ nick: n, rbx: a, rub, rubNum, mode: payMode })
         });
         const data = await res.json();
         if(!data.ok){
@@ -704,7 +705,8 @@ function selM(el, name, isAvailable){
           return;
         }
 
-        stockRbx = data.stock;
+          if (payMode === 'pass') passStockRbx = data.stock;
+  else stockRbx = data.stock;
         renderStock();
         syncWithServer();
 
