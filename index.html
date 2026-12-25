@@ -503,19 +503,24 @@
       }).join('');
     }
 
-    function selM(el, name, isAvailable){
-      document.querySelectorAll('.mcard').forEach(c => c.classList.remove('sel'));
-      el.classList.add('sel');
-      document.getElementById('sMeth').textContent = name;
-      if(isAvailable){
-        document.getElementById('calcBox').style.display = 'grid';
-        document.getElementById('soonBox').style.display = 'none';
-      } else {
-        document.getElementById('calcBox').style.display = 'none';
-        document.getElementById('soonBox').style.display = 'block';
-        document.getElementById('soonTitle').textContent = name + ' — Coming Soon';
-      }
-    }
+    let payMode = 'instant';
+let curRate = 1.3;
+
+function selM(el, name, isAvailable){
+  document.querySelectorAll('.mcard').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('sMeth').textContent = name;
+  if(isAvailable){
+    payMode = String(name || '').includes('Game Pass') ? 'pass' : 'instant';
+    curRate = payMode === 'pass' ? 1.5 : 1.3;
+    document.getElementById('calcBox').style.display = 'grid';
+    document.getElementById('soonBox').style.display = 'none';
+  } else {
+    document.getElementById('calcBox').style.display = 'none';
+    document.getElementById('soonBox').style.display = 'block';
+    document.getElementById('soonTitle').textContent = name + ' — Coming Soon';
+  }
+}
 
     function backToInstant(){
       const cards = document.querySelectorAll('.mcard');
@@ -637,14 +642,19 @@
         document.getElementById('payOid').textContent = '#' + oid;
         document.getElementById('payNick').textContent = n;
         document.getElementById('payRbx').textContent = a.toLocaleString('ru-RU') + ' R$';
-            const passPrice = Math.ceil(a / 0.7);
+               const isPass = payMode === 'pass';
+    document.getElementById('gpBox').style.display = isPass ? 'block' : 'none';
+    const passPrice = Math.ceil(a / 0.7);
     document.getElementById('paySum').textContent = rub;
     document.getElementById('payGp').textContent = passPrice + ' R$';
     const gpInput = document.getElementById('gpInput');
     const updateTgHref = () => {
       const gp = (gpInput.value || '').trim();
-      const extra = gp ? `\nГеймпасс: ${gp}` : '';
-      const msg = encodeURIComponent(`Оплата СБП | Заказ #${oid}\nНик: ${n}\nСумма: ${a} R$ (${rub})\nЦена пасса: ${passPrice} R$${extra}`);
+      const extra = isPass
+        ? `\nЦена пасса: ${passPrice} R$` + (gp ? `\nГеймпасс: ${gp}` : '')
+        : '';
+      const modeLabel = isPass ? 'Трансфер (Game Pass)' : 'Моментальный трансфер';
+      const msg = encodeURIComponent(`Оплата СБП | Заказ #${oid}\nСпособ: ${modeLabel}\nНик: ${n}\nСумма: ${a} R$ (${rub})${extra}`);
       document.getElementById('payTgBtn').href = 'https://' + 't.me/' + 'GV_Viper?text=' + msg;
     };
     gpInput.oninput = updateTgHref;
