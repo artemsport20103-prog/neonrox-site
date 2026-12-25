@@ -495,11 +495,15 @@ let MAX_RUB = Math.round((MAX_RBX / RATE) * 100) / 100;
           : o.status === 'cancelled'
           ? '<strong style="color:#f87171">❌ Отменён (не оплачен)</strong>'
           : '<strong style="color:#c084fc">⏳ Ожидает выдачи</strong>';
+                    const safePass = String(o.pass || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const passLine = safePass
+          ? `<br>Геймпасс: <strong>${safePass}</strong>`
+          : (o.mode === 'pass' ? '<br>Геймпасс: <strong>не указан</strong>' : '');
         return `
-          <div class="icard">
-            <h3>Заказ #${o.id} — ${Number(o.rbx).toLocaleString('ru-RU')} R$ (${o.rub})</h3>
-            <p>Ник: <strong>${o.nick}</strong> • Оплата: <strong>СБП</strong><br>Статус: ${stText}</p>
-          </div>`;
+        <div class="icard">
+          <h3>Заказ #${o.id} — ${Number(o.rbx).toLocaleString('ru-RU')} R$ (${o.rub})</h3>
+          <p>Ник: <strong>${o.nick}</strong> • Оплата: <strong>СБП</strong>${passLine}<br>Статус: ${stText}</p>
+        </div>`;
       }).join('');
     }
 
