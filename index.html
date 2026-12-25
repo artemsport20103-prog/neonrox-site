@@ -337,7 +337,7 @@
             <h3>🤝 Партнёрская программа: 3% NX</h3>
             <p>С каждой оплаченной покупки приглашённого друга вам начисляется <strong>3% в валюте NX</strong> (1 NX = 1 ₽). Делитесь своей ссылкой:</p>
             <div class="ref-box">
-              <input id="refLink" class="ref-input" readonly value="https://neonrox.store/?ref=guest">
+              <input id="refLink" class="ref-input" readonly value="https://neonrox.ru/?ref=guest">
               <button class="sbtn" onclick="copyRef()">Копировать</button>
             </div>
           </div>
@@ -561,7 +561,7 @@
         else e.textContent = n || (id === 'hNick' ? 'Выбрать ник' : 'Не выбран');
       });
       ['hAv','mAv','wAv'].forEach(id => document.getElementById(id).src = av || DEF_AV);
-      document.getElementById('refLink').value = 'https://neonrox.store/?ref=' + encodeURIComponent(n || 'guest');
+      document.getElementById('refLink').value = 'https://neonrox.ru/?ref=' + encodeURIComponent(n || 'guest');
       localStorage.setItem('nrx_p', JSON.stringify({ n, av }));
       syncWithServer();
     }
