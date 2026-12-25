@@ -555,15 +555,22 @@ function selM(el, name, isAvailable){
         }
       }
     });
+    document.querySelectorAll('span, div').forEach((pill) => {
+      if (pill.children.length !== 0) return;
+      const txt = pill.textContent;
+      if (txt.includes('В наличии:') || txt.includes('В наличии (Pass):')) {
+        const val = isPassMode ? passStockRbx : stockRbx;
+        pill.textContent = isPassMode
+          ? `В наличии (Pass): ${fmt(val)} R$`
+          : `В наличии: ${fmt(val)} R$`;
+      }
+    });
 
-    const rubEl = document.querySelector('input[oninput*="fromRub"]');
+    const rubEl = document.getElementById('rubInp');
     if (rubEl) {
       rubEl.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
-    });
-
-    });
     document.getElementById('calcBox').style.display = 'grid';
     document.getElementById('soonBox').style.display = 'none';
   } else {
