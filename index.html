@@ -555,16 +555,20 @@ function selM(el, name, isAvailable){
         }
       }
     });
-    document.querySelectorAll('span, div').forEach((pill) => {
+       document.querySelectorAll('span, b, strong').forEach((pill) => {
       if (pill.children.length !== 0) return;
       const txt = pill.textContent;
-      if (txt.includes('В наличии:') || txt.includes('В наличии (Pass):')) {
+      if (txt.includes('В наличии') && !txt.includes('складе')) {
         const val = isPassMode ? passStockRbx : stockRbx;
         pill.textContent = isPassMode
           ? `В наличии (Pass): ${fmt(val)} R$`
           : `В наличии: ${fmt(val)} R$`;
+      } else if (pill.parentElement && pill.parentElement.textContent.includes('В наличии') && !pill.parentElement.textContent.includes('складе') && txt.includes('R$')) {
+        const val = isPassMode ? passStockRbx : stockRbx;
+        pill.textContent = `${fmt(val)} R$`;
       }
     });
+
 
     const rubEl = document.getElementById('rubInp');
     if (rubEl) {
